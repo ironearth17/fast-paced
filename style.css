@@ -1,0 +1,272 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #10110f;
+    color: #e8e5dc;
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.game-container {
+    width: min(1100px, 100%);
+}
+
+.topbar {
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.logo span {
+    color: #c18c55;
+}
+
+.game-info {
+    display: flex;
+    gap: 35px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #777970;
+    letter-spacing: 1px;
+}
+
+.game-info strong {
+    color: #e8e5dc;
+    margin-left: 8px;
+}
+
+.arena {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    background: #191a17;
+    border: 1px solid #37382f;
+    border-radius: 5px;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+}
+
+.hud {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.health-container {
+    width: 210px;
+}
+
+.health-container > span {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aaa99e;
+}
+
+.health-track {
+    margin-top: 8px;
+    height: 5px;
+    background: #37382f;
+    width: 100%;
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background: #b86b55;
+    transition: width 0.2s;
+}
+
+.level {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #99998d;
+}
+
+.level strong {
+    color: #e8e5dc;
+    font-size: 19px;
+    margin-left: 7px;
+}
+
+footer {
+    height: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #696b62;
+    letter-spacing: 1px;
+}
+
+footer strong {
+    color: #aaa99e;
+}
+
+.dot {
+    color: #bd8a54;
+    margin: 0 5px;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(15, 16, 14, 0.88);
+    backdrop-filter: blur(5px);
+}
+
+.hidden {
+    display: none;
+}
+
+.overlay-content {
+    width: min(440px, 90%);
+    text-align: center;
+}
+
+.eyebrow {
+    color: #bd8a54;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(65px, 10vw, 100px);
+    letter-spacing: 12px;
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+h2 {
+    font-size: 23px;
+    letter-spacing: 2px;
+    margin: 20px 0;
+}
+
+.overlay p {
+    color: #96978d;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+button {
+    background: #b88756;
+    color: #171612;
+    border: none;
+    padding: 16px 30px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #dfb17c;
+    transform: translateY(-2px);
+}
+
+.controls {
+    display: block;
+    margin-top: 28px;
+    color: #65665e;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.upgrade-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.upgrade-card {
+    padding: 18px 10px;
+    border: 1px solid #45463b;
+    background: #20211c;
+    color: #e8e5dc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upgrade-card:hover {
+    border-color: #bd8a54;
+    background: #292920;
+}
+
+.upgrade-card h3 {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.upgrade-card p {
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .game-info {
+        gap: 10px;
+        font-size: 8px;
+    }
+
+    .health-container {
+        width: 130px;
+    }
+
+    .upgrade-options {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .upgrade-card {
+        padding: 10px;
+    }
+
+    footer {
+        font-size: 7px;
+    }
+}

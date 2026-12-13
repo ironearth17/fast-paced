@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQUINOX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-container">
+        <header class="topbar">
+            <div class="logo">EQUINOX<span>.</span></div>
+            <div class="game-info">
+                <div>WAVE <strong id="wave">1</strong></div>
+                <div>ELIMINATIONS <strong id="kills">0</strong></div>
+            </div>
+        </header>
+
+        <section class="arena">
+            <canvas id="game"></canvas>
+
+            <div class="hud">
+                <div class="health-container">
+                    <span>VITALITY</span>
+                    <div class="health-track">
+                        <div id="healthBar" class="health-fill"></div>
+                    </div>
+                </div>
+                <div class="level">LVL <strong id="level">1</strong></div>
+            </div>
+
+            <div id="startScreen" class="overlay">
+                <div class="overlay-content">
+                    <span class="eyebrow">THE ARENA AWAITS</span>
+                    <h1>EQUINOX</h1>
+                    <p>If you die... You perish.</p>
+                    <button id="startBtn">ENTER</button>
+                </div>
+            </div>
+
+            <div id="upgradeScreen" class="overlay hidden">
+                <div class="overlay-content">
+                    <span class="eyebrow">A MOMENT OF RESPITE</span>
+                    <h2>CHOOSE AN UPGRADE</h2>
+                    <div id="upgradeOptions" class="upgrade-options"></div>
+                </div>
+            </div>
+
+            <div id="gameOverScreen" class="overlay hidden">
+                <div class="overlay-content">
+                    <span class="eyebrow">YOUR JOURNEY ENDS</span>
+                    <h1>FALLEN</h1>
+                    <p id="finalStats"></p>
+                    <button id="restartBtn">TRY AGAIN</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>EQUINOX <span class="dot">●</span> SURVIVE. </span>
+            <span>MOVE <strong>W A S D</strong> &nbsp; AIM <strong>MOUSE</strong></span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
